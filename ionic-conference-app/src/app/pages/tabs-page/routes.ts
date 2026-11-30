@@ -7,23 +7,6 @@ export const TABS_ROUTES: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'schedule',
-        children: [
-          {
-            path: '',
-            loadComponent: () =>
-              import('../schedule/schedule').then(m => m.SchedulePage),
-          },
-          {
-            path: 'session/:sessionId',
-            loadComponent: () =>
-              import('../session-detail/session-detail').then(
-                m => m.SessionDetailPage
-              ),
-          },
-        ],
-      },
-      {
         path: 'speakers',
         children: [
           {
@@ -34,38 +17,17 @@ export const TABS_ROUTES: Routes = [
               ),
           },
           {
-            path: 'session/:sessionId',
+            path: 'matricula/:codigo',
             loadComponent: () =>
-              import('../session-detail/session-detail').then(
-                m => m.SessionDetailPage
+              import('../matricula-detail/matricula-detail.page').then(
+                m => m.MatriculaDetailPage
               ),
-          },
-          {
-            path: 'speaker-details/:speakerId',
-            loadComponent: () =>
-              import('../speaker-detail/speaker-detail').then(
-                m => m.SpeakerDetailPage
-              ),
-          },
-        ],
-      },
-      {
-        path: 'map',
-        loadComponent: () => import('../map/map').then(m => m.MapPage),
-      },
-      {
-        path: 'about',
-        children: [
-          {
-            path: '',
-            loadComponent: () =>
-              import('../about/about').then(m => m.AboutPage),
           },
         ],
       },
       {
         path: '',
-        redirectTo: '/app/tabs/schedule',
+        redirectTo: '/app/tabs/speakers',
         pathMatch: 'full',
       },
     ],

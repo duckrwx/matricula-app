@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom, of, tap } from 'rxjs';
+import { Matricula } from '../interfaces/matricula';
 import { Matriculas } from '../interfaces/matriculas';
 
 @Injectable({
   providedIn: 'root',
 })
-export class MatriculasService {
+export class MatriculaService {
   private http = inject(HttpClient);
   private data: Matriculas | null = null;
 
@@ -16,7 +17,7 @@ export class MatriculasService {
     }
 
     return this.http
-      .get<Matriculas>('assets/data/Matriculas.json')
+      .get<Matriculas>('assets/data/Matriculas.json') 
       .pipe(tap(matriculas => (this.data = matriculas)));
   }
 
@@ -28,4 +29,15 @@ export class MatriculasService {
     }
     return matriculas;
     }
+
+  async getMatricula(matriculaAluno: string, codigoTurma: string): Promise<Matricula> {
+    const matriculas = await this.getMatriculas(matriculaAluno);
+    const matricula = matriculas.matricula.find(item => item.turma?.codigo === codigoTurma);
+
+    if (!matricula) {
+      return Promise.reject(new Error(`Matrícula na turma ${codigoTurma} não encontrada.`));
+    }
+
+    return matricula;
+  }
 }

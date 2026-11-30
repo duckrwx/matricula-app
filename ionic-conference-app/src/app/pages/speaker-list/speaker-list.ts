@@ -1,10 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import {
-  IonAvatar,
   IonButtons,
   IonCard,
-  IonCardContent,
   IonCardHeader,
   IonCol,
   IonContent,
@@ -12,14 +10,15 @@ import {
   IonHeader,
   IonItem,
   IonLabel,
-  IonList,
   IonMenuButton,
   IonRow,
+  IonSpinner,
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
-import { Speaker } from '../../interfaces/conference.interfaces';
-import { ConferenceService } from '../../providers/conference.service';
+import { Matricula } from '../../interfaces/matricula';
+import { MatriculaService } from '../../providers/matricula.service';
+import { UserService } from '../../providers/user.service';
 
 @Component({
     selector: 'page-speaker-list',
@@ -38,21 +37,39 @@ import { ConferenceService } from '../../providers/conference.service';
         IonCard,
         IonCardHeader,
         IonItem,
-        IonAvatar,
         IonLabel,
-        IonCardContent,
-        IonList,
+        IonSpinner,
         RouterLink,
     ]
 })
-export class SpeakerListPage {
-  private confData = inject(ConferenceService);
+export class SpeakerListPage implements OnInit {
+  private router = inject(Router);
+  private matriculaService = inject(MatriculaService);
+  private userService = inject(UserService);
 
-  speakers = signal<Speaker[]>([]);
+  matriculas =signal<Matricula[]>([]);
+  erro = signal('');
+  carregando = signal(true);
 
-  ionViewDidEnter() {
-    this.confData.getSpeakers().subscribe(speakers => {
-      this.speakers.set(speakers);
-    });
+  async ngOnInit() {
+    const [matricula, loggedIn] = await Promise.all([
+      this.userService.getUsername(),
+      this.userService.isLoggedIn(),
+    ]);
+
+    if (!loggedIn || !matricula) {
+      this.carregando.set(false);
+      await this.router.navigateByUrl('/login');
+      return;
+    }
+
+    try {
+      const dados = await this.matriculaService.getMatriculas(matricula);
+      this.matriculas.set(dados.matricula);
+    } catch {
+      this.erro.set('Não foi possível carregar as matrículas do aluno.');
+    } finally {
+      this.carregando.set(false);
+    }
   }
 }

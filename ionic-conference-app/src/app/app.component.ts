@@ -76,24 +76,9 @@ export class AppComponent implements OnInit {
 
   appPages = [
     {
-      title: 'Schedule',
-      url: '/app/tabs/schedule',
-      icon: 'calendar',
-    },
-    {
       title: 'Speakers',
       url: '/app/tabs/speakers',
       icon: 'people',
-    },
-    {
-      title: 'Map',
-      url: '/app/tabs/map',
-      icon: 'map',
-    },
-    {
-      title: 'About',
-      url: '/app/tabs/about',
-      icon: 'information-circle',
     },
   ];
   loggedIn = signal(false);
@@ -191,14 +176,8 @@ export class AppComponent implements OnInit {
 
   logout() {
     this.userService.logout().then(() => {
-      return this.router.navigateByUrl('/app/tabs/schedule');
+      return this.router.navigateByUrl('/login');
     });
-  }
-
-  openTutorial() {
-    this.menu.enable(false);
-    this.storage.set('ion_did_tutorial', false);
-    this.router.navigateByUrl('/tutorial');
   }
 
   toggleDarkMode() {
