@@ -21,9 +21,9 @@ import { MatriculaService } from '../../providers/matricula.service';
 import { UserService } from '../../providers/user.service';
 
 @Component({
-    selector: 'page-speaker-list',
-    templateUrl: 'speaker-list.html',
-    styleUrls: ['./speaker-list.scss'],
+    selector: 'app-matricula-list',
+    templateUrl: './matricula-list.page.html',
+    styleUrls: ['./matricula-list.page.scss'],
     imports: [
         IonHeader,
         IonToolbar,
@@ -42,7 +42,7 @@ import { UserService } from '../../providers/user.service';
         RouterLink,
     ]
 })
-export class SpeakerListPage implements OnInit {
+export class MatriculaListPage implements OnInit {
   private router = inject(Router);
   private matriculaService = inject(MatriculaService);
   private userService = inject(UserService);

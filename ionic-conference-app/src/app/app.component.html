@@ -3,7 +3,7 @@
     <ion-menu contentId="main-content">
       <ion-content>
         <ion-list lines="none">
-          <ion-list-header> Conference </ion-list-header>
+          <ion-list-header> Matrícula </ion-list-header>
           @for(p of appPages; track p.url; let i = $index) {
           <ion-menu-toggle autoHide="false">
             <ion-item
@@ -39,14 +39,14 @@
           <ion-menu-toggle autoHide="false">
             <ion-item button (click)="logout()" detail="false">
               <ion-icon slot="start" name="log-out"></ion-icon>
-              <ion-label> Logout </ion-label>
+              <ion-label> Sair </ion-label>
             </ion-item>
           </ion-menu-toggle>
         </ion-list>
         }
          @if(!loggedIn()) {
         <ion-list lines="none">
-          <ion-list-header> Account </ion-list-header>
+          <ion-list-header> Usuário </ion-list-header>
 
           <ion-menu-toggle autoHide="false">
             <ion-item
@@ -56,7 +56,7 @@
               detail="false"
             >
               <ion-icon slot="start" name="log-in"></ion-icon>
-              <ion-label> Login </ion-label>
+              <ion-label> Entrar </ion-label>
             </ion-item>
           </ion-menu-toggle>
 

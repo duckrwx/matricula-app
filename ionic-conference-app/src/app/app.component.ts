@@ -31,6 +31,7 @@ import {
   hammer,
   help,
   informationCircleOutline,
+  listOutline,
   logIn,
   logOut,
   mapOutline,
@@ -76,9 +77,9 @@ export class AppComponent implements OnInit {
 
   appPages = [
     {
-      title: 'Speakers',
-      url: '/app/tabs/speakers',
-      icon: 'people',
+      title: 'Lista de Matrículas',
+      url: '/app/tabs/matricula-list',
+      icon: 'list',
     },
   ];
   loggedIn = signal(false);
@@ -90,6 +91,7 @@ export class AppComponent implements OnInit {
       peopleOutline,
       mapOutline,
       informationCircleOutline,
+      listOutline,
       person,
       help,
       logOut,

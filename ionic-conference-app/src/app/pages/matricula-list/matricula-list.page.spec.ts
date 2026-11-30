@@ -7,12 +7,12 @@ import { RouteReuseStrategy, Router } from '@angular/router';
 import { ActionSheetController, IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 
 import { ConferenceService } from '../../providers/conference.service';
-import { SpeakerListPage } from './speaker-list';
+import { MatriculaListPage } from './matricula-list.page';
 
 const confDataSub = {};
 
-describe('SpeakerListPage', () => {
-  let fixture, app: SpeakerListPage;
+describe('MatriculaListPage', () => {
+  let fixture, app: MatriculaListPage;
   beforeEach(async () => {
     const actionSheetSpy = jasmine.createSpyObj('ActionSheetController', [
       'create',
@@ -21,7 +21,7 @@ describe('SpeakerListPage', () => {
 
     await TestBed.configureTestingModule({
       declarations: [],
-      imports: [SpeakerListPage],
+      imports: [MatriculaListPage],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
         provideZonelessChangeDetection(),
@@ -33,7 +33,7 @@ describe('SpeakerListPage', () => {
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SpeakerListPage);
+    fixture = TestBed.createComponent(MatriculaListPage);
     app = fixture.debugElement.componentInstance;
     fixture.detectChanges();
   });
