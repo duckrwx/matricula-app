@@ -37,18 +37,6 @@
           </ion-menu-toggle>
 
           <ion-menu-toggle autoHide="false">
-            <ion-item
-              routerLink="/support"
-              routerLinkActive="selected"
-              routerDirection="root"
-              detail="false"
-            >
-              <ion-icon slot="start" name="help"></ion-icon>
-              <ion-label> Support </ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-menu-toggle autoHide="false">
             <ion-item button (click)="logout()" detail="false">
               <ion-icon slot="start" name="log-out"></ion-icon>
               <ion-label> Logout </ion-label>
@@ -80,16 +68,6 @@
           </ion-item>
         </ion-list>
         }
-
-        <ion-list lines="none">
-          <ion-list-header> Tutorial </ion-list-header>
-          <ion-menu-toggle autoHide="false">
-            <ion-item button (click)="openTutorial()" detail="false">
-              <ion-icon slot="start" name="hammer"></ion-icon>
-              <ion-label>Show Tutorial</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-        </ion-list>
       </ion-content>
     </ion-menu>
 
