@@ -40,4 +40,11 @@ export class MatriculaService {
 
     return matricula;
   }
+  
+  async alterarMatricula(matriculaAluno: string, codigoTurma: string, alteracao: Partial<Matricula>): Promise<Matricula> {
+    const matricula = await this.getMatricula(matriculaAluno, codigoTurma);
+    Object.assign(matricula, alteracao);
+
+    return matricula;
+  }
 }

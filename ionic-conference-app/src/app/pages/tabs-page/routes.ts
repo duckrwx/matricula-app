@@ -7,13 +7,13 @@ export const TABS_ROUTES: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'speakers',
+        path: 'matricula-list',
         children: [
           {
             path: '',
             loadComponent: () =>
-              import('../speaker-list/speaker-list').then(
-                m => m.SpeakerListPage
+              import('../matricula-list/matricula-list.page').then(
+                m => m.MatriculaListPage
               ),
           },
           {
@@ -27,7 +27,7 @@ export const TABS_ROUTES: Routes = [
       },
       {
         path: '',
-        redirectTo: '/app/tabs/speakers',
+        redirectTo: '/app/tabs/matricula-list',
         pathMatch: 'full',
       },
     ],

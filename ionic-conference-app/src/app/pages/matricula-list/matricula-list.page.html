@@ -27,13 +27,13 @@
     <ion-row>
       @for (matricula of matriculas(); track matricula.turma?.codigo) {
       <ion-col size="12" size-md="6">
-        <ion-card class="speaker-card">
+        <ion-card class="matricula-card">
           <ion-card-header>
             <ion-item
               detail="false"
               lines="none"
-              class="speaker-item"
-              routerLink="/app/tabs/speakers/matricula/{{ matricula.turma?.codigo }}"
+              class="matricula-item"
+              routerLink="/app/tabs/matricula-list/matricula/{{ matricula.turma?.codigo }}"
             >
               <ion-label>
                 <h2>{{ matricula.turma?.disciplina?.nome }}</h2>
