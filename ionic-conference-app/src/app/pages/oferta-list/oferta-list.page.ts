@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   IonButtons,
@@ -41,7 +41,7 @@ import { UserService } from '../../providers/user.service';
         IonSpinner,
     ]
 })
-export class OfertaListPage implements OnInit {
+export class OfertaListPage {
   private router = inject(Router);
   private turmaService = inject(TurmaService);
   private userService = inject(UserService);
@@ -50,7 +50,8 @@ export class OfertaListPage implements OnInit {
   erro = signal('');
   carregando = signal(true);
 
-  async ngOnInit() {
+  // roda toda vez que a aba aparece (o Ionic guarda a pagina e o ngOnInit so rodava na primeira vez)
+  async ionViewWillEnter() {
     const loggedIn = await this.userService.isLoggedIn();
 
     if (!loggedIn) {
@@ -58,6 +59,8 @@ export class OfertaListPage implements OnInit {
       await this.router.navigateByUrl('/login');
       return;
     }
+
+    this.erro.set('');
 
     try {
       this.turmas.set(await this.turmaService.getTurmas());

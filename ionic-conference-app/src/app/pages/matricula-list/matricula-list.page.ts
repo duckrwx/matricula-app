@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   IonButtons,
@@ -44,7 +44,7 @@ import { MatriculaDetailPage } from '../matricula-detail/matricula-detail.page';
     ],
     providers: [ModalController]
 })
-export class MatriculaListPage implements OnInit {
+export class MatriculaListPage {
   private router = inject(Router);
   private matriculaService = inject(MatriculaService);
   private userService = inject(UserService);
@@ -54,7 +54,8 @@ export class MatriculaListPage implements OnInit {
   erro = signal('');
   carregando = signal(true);
 
-  async ngOnInit() {
+  // roda toda vez que a aba aparece (o Ionic guarda a pagina e o ngOnInit so rodava na primeira vez)
+  async ionViewWillEnter() {
     const [matricula, loggedIn] = await Promise.all([
       this.userService.getUsername(),
       this.userService.isLoggedIn(),
@@ -65,6 +66,8 @@ export class MatriculaListPage implements OnInit {
       await this.router.navigateByUrl('/login');
       return;
     }
+
+    this.erro.set('');
 
     try {
       const dados = await this.matriculaService.getMatriculas(matricula);
