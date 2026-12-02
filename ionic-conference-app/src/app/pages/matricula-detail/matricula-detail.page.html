@@ -12,6 +12,15 @@
   <p>Turma: {{ matricula()?.turma?.codigo }}</p>
   <p>Disciplina: {{ matricula()?.turma?.disciplina?.codigo }}</p>
 
+  <h3>Horários</h3>
+  @if (erro()) {
+  <p>{{ erro() }}</p>
+  } @else {
+  @for (horario of turma()?.horario ?? []; track $index) {
+  <p>{{ horario.dia }}, {{ horario.horaInicio }} às {{ horario.horaFim }}</p>
+  }
+  }
+
   @if (matricula()?.status !== 'MATRICULADA') {
   <ion-button expand="block" (click)="dismiss('matricular')">Matricular</ion-button>
   }

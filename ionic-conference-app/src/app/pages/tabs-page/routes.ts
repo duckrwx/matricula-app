@@ -19,6 +19,18 @@ export const TABS_ROUTES: Routes = [
         ],
       },
       {
+        path: 'oferta-list',
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('../oferta-list/oferta-list.page').then(
+                m => m.OfertaListPage
+              ),
+          },
+        ],
+      },
+      {
         path: '',
         redirectTo: '/app/tabs/matricula-list',
         pathMatch: 'full',
