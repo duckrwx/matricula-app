@@ -39,6 +39,7 @@ import {
   peopleOutline,
   person,
   personAdd,
+  schoolOutline,
 } from 'ionicons/icons';
 import { UserService } from './providers/user.service';
 
@@ -81,6 +82,11 @@ export class AppComponent implements OnInit {
       url: '/app/tabs/matricula-list',
       icon: 'list',
     },
+    {
+      title: 'Lista de Ofertas',
+      url: '/app/tabs/oferta-list',
+      icon: 'school',
+    },
   ];
   loggedIn = signal(false);
   dark = false;
@@ -92,6 +98,7 @@ export class AppComponent implements OnInit {
       mapOutline,
       informationCircleOutline,
       listOutline,
+      schoolOutline,
       person,
       help,
       logOut,

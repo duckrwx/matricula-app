@@ -1,0 +1,68 @@
+{
+  "turmas": [
+    {
+      "codigo": "ENE0276-2026.2-A",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 38,
+      "vagasDisponiveis": 2,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0276",
+        "nome": "METODOLOGIA E DESENVOLVIMENTO DE SOFTWARE"
+      },
+      "professor": [
+        {
+          "matricula": "10054321",
+          "nome": "RICARDO STACIARINI PUTTINI"
+        }
+      ],
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0056-2026.2-B",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 40,
+      "vagasDisponiveis": 0,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0056",
+        "nome": "SISTEMAS MICROPROCESSADOS"
+      },
+      "professor": [
+        {
+          "matricula": "10054322",
+          "nome": "CICLANO DE TAL"
+        }
+      ],
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        }
+      ]
+    }
+  ]
+}

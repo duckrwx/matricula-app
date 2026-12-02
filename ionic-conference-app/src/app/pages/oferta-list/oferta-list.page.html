@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Lista de Ofertas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Lista de Ofertas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  @if (carregando()) {
+  <div class="estado">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+  } @else if (erro()) {
+  <div class="estado ion-text-center">
+    <p>{{ erro() }}</p>
+  </div>
+  } @else {
+  <ion-grid fixed>
+    <ion-row>
+      @for (turma of turmas(); track turma.codigo) {
+      <ion-col size="12" size-md="6">
+        <ion-card class="oferta-card">
+          <ion-card-header>
+            <ion-item
+              detail="false"
+              lines="none"
+              class="oferta-item"
+            >
+              <ion-label>
+                <h2>{{ turma.disciplina.nome }}</h2>
+                <p>{{ turma.codigo }} · {{ turma.vagasDisponiveis }} vagas disponíveis</p>
+              </ion-label>
+            </ion-item>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+  }
+</ion-content>

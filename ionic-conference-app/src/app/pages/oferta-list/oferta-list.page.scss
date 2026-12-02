@@ -1,0 +1,61 @@
+.oferta-card {
+  display: flex;
+
+  flex-direction: column;
+}
+
+/* Due to the fact the cards are inside of columns the margins don't overlap
+ * properly so we want to remove the extra margin between cards
+ */
+ion-col:not(:last-of-type) .oferta-card {
+  margin-bottom: 0;
+}
+
+.oferta-card .oferta-item {
+  --min-height: 85px;
+}
+
+.oferta-card .oferta-item h2 {
+  font-size: 18px;
+  font-weight: 500;
+
+  letter-spacing: 0.02em;
+}
+
+.oferta-card .oferta-item p {
+  font-size: 13px;
+
+  letter-spacing: 0.02em;
+}
+
+.oferta-card ion-card-header {
+  padding: 0;
+}
+
+.oferta-card ion-card-content {
+  flex: 1 1 auto;
+
+  padding: 0;
+}
+
+.ios ion-list {
+  margin-bottom: 10px;
+}
+
+.md ion-list {
+  padding: 0;
+
+  border-top: 1px solid var(--ion-color-step-150, #d7d8da);
+}
+
+.estado {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 240px;
+
+  padding: 24px;
+}

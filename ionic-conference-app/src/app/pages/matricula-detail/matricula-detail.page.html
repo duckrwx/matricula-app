@@ -1,16 +1,30 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/app/tabs/matricula-list"></ion-back-button>
+      <ion-button (click)="dismiss()">Voltar</ion-button>
     </ion-buttons>
     <ion-title>Matrícula</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Matrícula</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <h2>{{ matricula()?.turma?.disciplina?.nome }}</h2>
+  <p>Turma: {{ matricula()?.turma?.codigo }}</p>
+  <p>Disciplina: {{ matricula()?.turma?.disciplina?.codigo }}</p>
+
+  <h3>Horários</h3>
+  @if (erro()) {
+  <p>{{ erro() }}</p>
+  } @else {
+  @for (horario of turma()?.horario ?? []; track $index) {
+  <p>{{ horario.dia }}, {{ horario.horaInicio }} às {{ horario.horaFim }}</p>
+  }
+  }
+
+  @if (matricula()?.status !== 'MATRICULADA') {
+  <ion-button expand="block" (click)="dismiss('matricular')">Matricular</ion-button>
+  }
+  @if (matricula()?.status !== 'REJEITADA') {
+  <ion-button expand="block" fill="outline" color="danger" (click)="dismiss('rejeitar')">Rejeitar</ion-button>
+  }
 </ion-content>

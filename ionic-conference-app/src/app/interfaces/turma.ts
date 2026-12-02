@@ -12,7 +12,7 @@ export interface Turma {
   periodoLetivo: PeriodoLetivo;
   disciplina: Disciplina;
   professor?: Professor;
-  horario?: Horario
+  horario?: Horario[];
 }
 
 export interface TurmaData {

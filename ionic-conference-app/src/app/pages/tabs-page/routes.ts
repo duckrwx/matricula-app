@@ -16,11 +16,16 @@ export const TABS_ROUTES: Routes = [
                 m => m.MatriculaListPage
               ),
           },
+        ],
+      },
+      {
+        path: 'oferta-list',
+        children: [
           {
-            path: 'matricula/:codigo',
+            path: '',
             loadComponent: () =>
-              import('../matricula-detail/matricula-detail.page').then(
-                m => m.MatriculaDetailPage
+              import('../oferta-list/oferta-list.page').then(
+                m => m.OfertaListPage
               ),
           },
         ],

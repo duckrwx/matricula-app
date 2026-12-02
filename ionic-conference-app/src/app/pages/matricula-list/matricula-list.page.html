@@ -30,10 +30,11 @@
         <ion-card class="matricula-card">
           <ion-card-header>
             <ion-item
+              button
               detail="false"
               lines="none"
               class="matricula-item"
-              routerLink="/app/tabs/matricula-list/matricula/{{ matricula.turma?.codigo }}"
+              (click)="abrirMatricula(matricula)"
             >
               <ion-label>
                 <h2>{{ matricula.turma?.disciplina?.nome }}</h2>
