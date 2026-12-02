@@ -16,13 +16,6 @@ export const TABS_ROUTES: Routes = [
                 m => m.MatriculaListPage
               ),
           },
-          {
-            path: 'matricula/:codigo',
-            loadComponent: () =>
-              import('../matricula-detail/matricula-detail.page').then(
-                m => m.MatriculaDetailPage
-              ),
-          },
         ],
       },
       {
