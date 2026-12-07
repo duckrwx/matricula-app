@@ -1,0 +1,33 @@
+{
+  "faseAtual": 2,
+  "fases": [
+    {
+      "numero": 1,
+      "nome": "Pré-Matrícula"
+    },
+    {
+      "numero": 2,
+      "nome": "Matrícula"
+    },
+    {
+      "numero": 3,
+      "nome": "Processamento da Matrícula"
+    },
+    {
+      "numero": 4,
+      "nome": "Rematrícula"
+    },
+    {
+      "numero": 5,
+      "nome": "Processamento da Matrícula"
+    },
+    {
+      "numero": 6,
+      "nome": "Matrícula Extraordinária"
+    },
+    {
+      "numero": 7,
+      "nome": "Comprovação de Matrícula"
+    }
+  ]
+}

@@ -6,12 +6,12 @@ export interface Turma {
   codigo: string;
   nome: string;
   cargaHorariaTotal?: number;
-  vagasOfertadas: PeriodoLetivo;
+  vagasOfertadas: number;
   vagasOcupadas?: number;
   vagasDisponiveis?: number;
   periodoLetivo: PeriodoLetivo;
   disciplina: Disciplina;
-  professor?: Professor;
+  professor?: Professor[];
   horario?: Horario[];
 }
 

@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="dismiss()">Voltar</ion-button>
+    </ion-buttons>
+    <ion-title>Turma</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>{{ turma()?.disciplina?.nome }}</h2>
+  <p>Turma: {{ turma()?.codigo }}</p>
+  <p>Horário: {{ horario() }}</p>
+  @if (professores()) {
+  <p>Professor: {{ professores() }}</p>
+  }
+  <p>
+    Vagas: {{ turma()?.vagasOfertadas }} ofertadas · {{ turma()?.vagasOcupadas }} ocupadas ·
+    {{ turma()?.vagasDisponiveis }} disponíveis
+  </p>
+
+  @if (naLista()) {
+  <p class="aviso">Esta turma já está na sua lista de matrículas.</p>
+  } @else if (!podeAgir()) {
+  <p class="aviso">Nesta fase não é possível pedir matrícula.</p>
+  } @else if (prioridades().length === 0) {
+  <p class="aviso">Você já usou as 10 prioridades. Exclua um pedido para incluir outro.</p>
+  } @else {
+  <ion-item lines="none">
+    <ion-select
+      label="Prioridade (1 a 10)"
+      interface="popover"
+      [value]="prioridade()"
+      (ionChange)="prioridade.set($event.detail.value)"
+    >
+      @for (opcao of prioridades(); track opcao) {
+      <ion-select-option [value]="opcao">{{ opcao }}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+  <ion-button expand="block" (click)="dismiss(true)">Adicionar à lista</ion-button>
+  }
+</ion-content>

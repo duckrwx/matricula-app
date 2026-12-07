@@ -23,24 +23,48 @@
     <p>{{ erro() }}</p>
   </div>
   } @else {
+  <div class="filtros">
+    <ion-searchbar
+      placeholder="Buscar disciplina (nome ou código)"
+      [value]="busca()"
+      (ionInput)="busca.set($event.detail.value ?? '')"
+    ></ion-searchbar>
+    <ion-item lines="none">
+      <ion-checkbox
+        justify="start"
+        label-placement="end"
+        [checked]="soComVagas()"
+        (ionChange)="soComVagas.set($event.detail.checked)"
+      >Só com vagas</ion-checkbox>
+    </ion-item>
+  </div>
+
   <ion-grid fixed>
     <ion-row>
-      @for (turma of turmas(); track turma.codigo) {
+      @for (turma of turmasFiltradas(); track turma.codigo) {
       <ion-col size="12" size-md="6">
         <ion-card class="oferta-card">
           <ion-card-header>
             <ion-item
+              button
               detail="false"
               lines="none"
               class="oferta-item"
+              (click)="abrirTurma(turma)"
             >
               <ion-label>
                 <h2>{{ turma.disciplina.nome }}</h2>
-                <p>{{ turma.codigo }} · {{ turma.vagasDisponiveis }} vagas disponíveis</p>
+                <p>{{ turma.codigo }} · {{ horario(turma) }}</p>
+                <p>{{ professores(turma) }}</p>
+                <p>{{ turma.vagasDisponiveis }} vagas disponíveis de {{ turma.vagasOfertadas }}</p>
               </ion-label>
             </ion-item>
           </ion-card-header>
         </ion-card>
+      </ion-col>
+      } @empty {
+      <ion-col size="12">
+        <p class="ion-text-center">Nenhuma turma encontrada com esses filtros.</p>
       </ion-col>
       }
     </ion-row>

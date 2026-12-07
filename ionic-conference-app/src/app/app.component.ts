@@ -27,18 +27,11 @@ import {
   ToastController,
 } from '@ionic/angular';
 import {
-  calendarOutline,
-  hammer,
-  help,
-  informationCircleOutline,
   listOutline,
   logIn,
   logOut,
-  mapOutline,
   moonOutline,
-  peopleOutline,
   person,
-  personAdd,
   schoolOutline,
 } from 'ionicons/icons';
 import { UserService } from './providers/user.service';
@@ -93,19 +86,12 @@ export class AppComponent implements OnInit {
 
   constructor() {
     addIcons({
-      calendarOutline,
-      peopleOutline,
-      mapOutline,
-      informationCircleOutline,
       listOutline,
       schoolOutline,
       person,
-      help,
       logOut,
       logIn,
-      personAdd,
       moonOutline,
-      hammer,
     });
   }
 

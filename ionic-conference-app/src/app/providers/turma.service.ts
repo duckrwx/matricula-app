@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom, map, of, tap } from 'rxjs';
-import { Turma, TurmaData } from '../interfaces/turma';
+import { Horario, Turma, TurmaData } from '../interfaces/turma';
 
 @Injectable({
   providedIn: 'root',
@@ -36,5 +36,25 @@ export class TurmaService {
     }
 
     return turma;
+  }
+
+  // "Ter/Qui 10:00–11:50"; faixas de horário diferentes saem separadas por " · "
+  descreverHorario(horario: Horario[] = []): string {
+    const diasPorFaixa = new Map<string, string[]>();
+    for (const item of horario) {
+      const faixa = `${item.horaInicio}–${item.horaFim}`;
+      diasPorFaixa.set(faixa, [...(diasPorFaixa.get(faixa) ?? []), this.diaCurto(item.dia)]);
+    }
+
+    return [...diasPorFaixa].map(([faixa, dias]) => `${dias.join('/')} ${faixa}`).join(' · ');
+  }
+
+  // "terça-feira" → "Ter"
+  diaCurto(dia: string): string {
+    const dias: Record<string, string> = {
+      seg: 'Seg', ter: 'Ter', qua: 'Qua', qui: 'Qui', sex: 'Sex', sab: 'Sáb', 'sáb': 'Sáb', dom: 'Dom',
+    };
+
+    return dias[dia.slice(0, 3).toLowerCase()] ?? dia;
   }
 }
