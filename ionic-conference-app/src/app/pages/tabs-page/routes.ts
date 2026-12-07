@@ -31,6 +31,18 @@ export const TABS_ROUTES: Routes = [
         ],
       },
       {
+        path: 'grade-horaria',
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('../grade-horaria/grade-horaria.page').then(
+                m => m.GradeHorariaPage
+              ),
+          },
+        ],
+      },
+      {
         path: '',
         redirectTo: '/app/tabs/matricula-list',
         pathMatch: 'full',

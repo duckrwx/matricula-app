@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Grade Horária</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Grade Horária</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  @if (carregando()) {
+  <div class="estado">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+  } @else if (erro()) {
+  <div class="estado ion-text-center">
+    <p>{{ erro() }}</p>
+  </div>
+  } @else {
+  <div class="grade ion-padding-horizontal">
+    <p class="fase">{{ periodoTexto() }} · Fase {{ fase()?.numero }}: {{ fase()?.nome }}</p>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          @for (dia of grade().dias; track dia) {
+          <th>{{ dia }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (linha of grade().linhas; track linha.faixa) {
+        <tr>
+          <th class="faixa">{{ linha.faixa }}</th>
+          @for (itens of linha.celulas; track $index) {
+          <td [class.conflito]="itens.length > 1">
+            @for (item of itens; track $index) {
+            <span class="bloco" [class.pedido]="item.pedido">{{ item.codigo }}</span>
+            }
+          </td>
+          }
+        </tr>
+        } @empty {
+        <tr>
+          <td [attr.colspan]="grade().dias.length + 1">Nenhuma turma com horário na lista.</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <p class="legenda"><span class="bloco">matriculada</span> <span class="bloco pedido">pedido ou pré-matrícula</span></p>
+  </div>
+  }
+</ion-content>
