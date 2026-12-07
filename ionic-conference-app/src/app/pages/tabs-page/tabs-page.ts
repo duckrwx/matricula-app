@@ -8,7 +8,7 @@ import {
   IonTabs,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { calendar, informationCircle, location, people, list, school } from 'ionicons/icons';
+import { list, school } from 'ionicons/icons';
 
 @Component({
     templateUrl: 'tabs-page.html',
@@ -23,6 +23,6 @@ import { calendar, informationCircle, location, people, list, school } from 'ion
 })
 export class TabsPage {
   constructor() {
-    addIcons({ calendar, people, location, informationCircle, list, school });
+    addIcons({ list, school });
   }
 }
