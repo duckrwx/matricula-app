@@ -1,10 +1,10 @@
-<ion-app [class.ion-palette-dark]="dark">
+<ion-app>
   <ion-split-pane contentId="main-content">
     <ion-menu contentId="main-content">
       <ion-content>
         <ion-list lines="none">
           <ion-list-header> Matrícula </ion-list-header>
-          @for(p of appPages; track p.url; let i = $index) {
+          @for(p of paginas(); track p.url) {
           <ion-menu-toggle autoHide="false">
             <ion-item
               [routerLink]="p.url"
@@ -60,12 +60,6 @@
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-item>
-            <ion-icon slot="start" name="moon-outline"></ion-icon>
-            <ion-toggle [(ngModel)]="dark" (ionChange)="toggleDarkMode()">
-              Dark Mode
-            </ion-toggle>
-          </ion-item>
         </ion-list>
         }
       </ion-content>

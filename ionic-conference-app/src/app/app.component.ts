@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, ViewEncapsulation } from '@angular/core';
+import { Component, computed, inject, OnInit, signal, ViewEncapsulation } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
 import { addIcons } from 'ionicons';
@@ -8,7 +8,6 @@ import { StatusBar } from '@capacitor/status-bar';
 
 import { Storage } from '@ionic/storage-angular';
 
-import { FormsModule } from '@angular/forms';
 import {
   IonApp,
   IonContent,
@@ -21,16 +20,15 @@ import {
   IonMenuToggle,
   IonRouterOutlet,
   IonSplitPane,
-  IonToggle,
   MenuController,
   Platform,
   ToastController,
 } from '@ionic/angular';
 import {
+  calendarOutline,
   listOutline,
   logIn,
   logOut,
-  moonOutline,
   person,
   schoolOutline,
 } from 'ionicons/icons';
@@ -47,7 +45,6 @@ import { UserService } from './providers/user.service';
         IonLabel,
         IonIcon,
         IonMenuToggle,
-        IonToggle,
         IonList,
         IonListHeader,
         IonItem,
@@ -55,7 +52,6 @@ import { UserService } from './providers/user.service';
         IonMenu,
         IonSplitPane,
         IonApp,
-        FormsModule,
     ],
     providers: [MenuController, ToastController],
     encapsulation: ViewEncapsulation.None
@@ -69,29 +65,38 @@ export class AppComponent implements OnInit {
   private menu = inject(MenuController);
   private platform = inject(Platform);
 
+  // publica: aparece mesmo sem login (a oferta é aberta; matrículas e grade são dados do aluno)
   appPages = [
     {
       title: 'Lista de Matrículas',
       url: '/app/tabs/matricula-list',
       icon: 'list',
+      publica: false,
     },
     {
       title: 'Lista de Ofertas',
       url: '/app/tabs/oferta-list',
       icon: 'school',
+      publica: true,
+    },
+    {
+      title: 'Grade Horária',
+      url: '/app/tabs/grade-horaria',
+      icon: 'calendar',
+      publica: false,
     },
   ];
   loggedIn = signal(false);
-  dark = false;
+  paginas = computed(() => this.appPages.filter(p => p.publica || this.loggedIn()));
 
   constructor() {
     addIcons({
+      calendarOutline,
       listOutline,
       schoolOutline,
       person,
       logOut,
       logIn,
-      moonOutline,
     });
   }
 
@@ -173,9 +178,5 @@ export class AppComponent implements OnInit {
     this.userService.logout().then(() => {
       return this.router.navigateByUrl('/login');
     });
-  }
-
-  toggleDarkMode() {
-    document.documentElement.classList.toggle('ion-palette-dark', this.dark);
   }
 }

@@ -1,12 +1,20 @@
 <ion-tabs>
   <ion-tab-bar slot="bottom">
+    @if (logado()) {
     <ion-tab-button tab="matricula-list">
       <ion-icon name="list"></ion-icon>
       <ion-label>Lista de Matrículas</ion-label>
     </ion-tab-button>
+    }
     <ion-tab-button tab="oferta-list">
       <ion-icon name="school"></ion-icon>
       <ion-label>Lista de Ofertas</ion-label>
     </ion-tab-button>
+    @if (logado()) {
+    <ion-tab-button tab="grade-horaria">
+      <ion-icon name="calendar"></ion-icon>
+      <ion-label>Grade Horária</ion-label>
+    </ion-tab-button>
+    }
   </ion-tab-bar>
 </ion-tabs>
