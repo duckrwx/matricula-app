@@ -3,14 +3,17 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Matricula 2027.1</ion-title>
+    <ion-title>Matrícula {{ periodoTexto() }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="verGrade.set(!verGrade())">{{ verGrade() ? 'Ver lista' : 'Ver grade' }}</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content fullscreen="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Matricula 2027.1</ion-title>
+      <ion-title size="large">Matrícula {{ periodoTexto() }}</ion-title>
     </ion-toolbar>
   </ion-header>
 
@@ -21,6 +24,48 @@
   } @else if (erro()) {
   <div class="estado ion-text-center">
     <p>{{ erro() }}</p>
+  </div>
+  } @else {
+  <div class="fase ion-padding-horizontal">
+    <p>{{ periodoTexto() }} · Fase {{ fase()?.numero }}: {{ fase()?.nome }}</p>
+    @if (confirmacao()) {
+    <p class="aviso">Escolhas confirmadas em {{ dataConfirmacao() }}.</p>
+    } @else if (!podeAgir()) {
+    <p class="aviso">Nesta fase não há alterações disponíveis para o aluno.</p>
+    }
+  </div>
+
+  @if (verGrade()) {
+  <div class="grade ion-padding-horizontal">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          @for (dia of grade().dias; track dia) {
+          <th>{{ dia }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (linha of grade().linhas; track linha.faixa) {
+        <tr>
+          <th class="faixa">{{ linha.faixa }}</th>
+          @for (itens of linha.celulas; track $index) {
+          <td [class.conflito]="itens.length > 1">
+            @for (item of itens; track $index) {
+            <span class="bloco" [class.pedido]="item.pedido">{{ item.codigo }}</span>
+            }
+          </td>
+          }
+        </tr>
+        } @empty {
+        <tr>
+          <td [attr.colspan]="grade().dias.length + 1">Nenhuma turma com horário na lista.</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <p class="legenda"><span class="bloco">matriculada</span> <span class="bloco pedido">pedido ou pré-matrícula</span></p>
   </div>
   } @else {
   <ion-grid fixed>
@@ -38,14 +83,37 @@
             >
               <ion-label>
                 <h2>{{ matricula.turma?.disciplina?.nome }}</h2>
-                <p>{{matricula.status}}</p>
+                <p>{{ matricula.turma?.codigo }} · {{ horario(matricula) }}</p>
+                <p>
+                  {{ matricula.status }}
+                  @if (matricula.status === 'SOLICITADA') {
+                  · prioridade {{ matricula.prioridade }}
+                  }
+                </p>
+                @if (matricula.status === 'INDEFERIDA') {
+                <p>{{ motivo(matricula) }}</p>
+                }
               </ion-label>
             </ion-item>
           </ion-card-header>
         </ion-card>
       </ion-col>
+      } @empty {
+      <ion-col size="12">
+        <p class="ion-text-center">Nenhuma matrícula no período.</p>
+      </ion-col>
       }
     </ion-row>
   </ion-grid>
+  }
+
+  @if (podeAgir()) {
+  <div class="acoes ion-padding">
+    <ion-button expand="block" fill="outline" (click)="adicionarTurma()">+ Adicionar turma</ion-button>
+    @if (textoConfirmar()) {
+    <ion-button expand="block" (click)="confirmar()">{{ textoConfirmar() }}</ion-button>
+    }
+  </div>
+  }
   }
 </ion-content>

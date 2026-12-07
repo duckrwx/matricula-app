@@ -30,4 +30,9 @@ export class FaseMatriculaService {
 
     return fase;
   }
+
+  // o aluno só age nas fases 2, 4 e 6; as fases 1, 3 e 5 são processadas pelo SIGAA e a 7 é só comprovação
+  alunoPodeAgir(fase: FaseMatricula): boolean {
+    return [2, 4, 6].includes(fase.numero);
+  }
 }

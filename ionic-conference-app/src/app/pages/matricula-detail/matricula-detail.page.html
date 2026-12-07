@@ -11,6 +11,15 @@
   <h2>{{ matricula()?.turma?.disciplina?.nome }}</h2>
   <p>Turma: {{ matricula()?.turma?.codigo }}</p>
   <p>Disciplina: {{ matricula()?.turma?.disciplina?.codigo }}</p>
+  @if (professores()) {
+  <p>Professor: {{ professores() }}</p>
+  }
+  <p>
+    Status: {{ matricula()?.status }}
+    @if (matricula()?.status === 'SOLICITADA') {
+    · prioridade {{ matricula()?.prioridade }}
+    }
+  </p>
 
   <h3>Horários</h3>
   @if (erro()) {
@@ -21,10 +30,36 @@
   }
   }
 
-  @if (matricula()?.status !== 'MATRICULADA') {
-  <ion-button expand="block" (click)="dismiss('matricular')">Matricular</ion-button>
-  }
-  @if (matricula()?.status !== 'REJEITADA') {
+  <!-- ações seguem a máquina de estados de Matricula::status -->
+  @if (podeAgir()) {
+  @switch (matricula()?.status) {
+  @case ('PRE_MATRICULA') {
+  @if (fase()?.numero === 2) {
+  <ion-button expand="block" (click)="dismiss('aceitar')">Aceitar</ion-button>
   <ion-button expand="block" fill="outline" color="danger" (click)="dismiss('rejeitar')">Rejeitar</ion-button>
+  }
+  }
+  @case ('SOLICITADA') {
+  <ion-item lines="none">
+    <ion-select
+      label="Prioridade (1 a 10)"
+      interface="popover"
+      [value]="prioridade()"
+      (ionChange)="prioridade.set($event.detail.value)"
+    >
+      @for (opcao of prioridades(); track opcao) {
+      <ion-select-option [value]="opcao">{{ opcao }}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+  <ion-button expand="block" [disabled]="prioridade() === matricula()?.prioridade" (click)="dismiss('prioridade')">
+    Salvar prioridade
+  </ion-button>
+  <ion-button expand="block" fill="outline" color="danger" (click)="dismiss('excluir')">Excluir pedido</ion-button>
+  }
+  @case ('MATRICULADA') {
+  <ion-button expand="block" fill="outline" color="danger" (click)="dismiss('cancelar')">Cancelar matrícula</ion-button>
+  }
+  }
   }
 </ion-content>
