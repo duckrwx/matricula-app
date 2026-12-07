@@ -19,7 +19,10 @@
     {{ turma()?.vagasDisponiveis }} disponíveis
   </p>
 
-  @if (naLista()) {
+  @if (!logado()) {
+  <p class="aviso">Entre no app para pedir matrícula nesta turma.</p>
+  <ion-button expand="block" (click)="entrar()">Entrar</ion-button>
+  } @else if (naLista()) {
   <p class="aviso">Esta turma já está na sua lista de matrículas.</p>
   } @else if (!podeAgir()) {
   <p class="aviso">Nesta fase não é possível pedir matrícula.</p>

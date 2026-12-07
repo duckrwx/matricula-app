@@ -41,6 +41,7 @@ export class TurmaDetailPage implements OnInit {
 
   turma = input<Turma>();
   prioridades = input<number[]>([]);
+  logado = input(false);
   podeAgir = input(false);
   naLista = input(false);
 
@@ -63,6 +64,11 @@ export class TurmaDetailPage implements OnInit {
   // fecha o popup devolvendo a prioridade escolhida para a lista de ofertas incluir o pedido
   dismiss(incluir = false) {
     this.modalCtrl.dismiss(incluir ? { prioridade: this.prioridade() } : undefined);
+  }
+
+  // sem login: fecha o popup e a lista de ofertas leva para a tela de login
+  entrar() {
+    this.modalCtrl.dismiss({ entrar: true });
   }
 
 }
