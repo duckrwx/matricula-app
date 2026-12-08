@@ -18,8 +18,8 @@ Entre com o aluno de teste `23000034`, senha `123456`.
 ## O que o protótipo faz
 
 - Login e perfil do aluno (MDS-18 e MDS-19).
-- Lista de matrículas do período com a fase atual, o horário, a prioridade dos pedidos e o motivo dos indeferimentos. O botão "Ver grade" mostra as mesmas matrículas na grade horária (MDS-20).
+- Lista de matrículas do período com a fase atual, o horário, a prioridade dos pedidos e o motivo dos indeferimentos. A aba Grade Horária mostra as mesmas matrículas por dia e hora (MDS-20).
 - Ações conforme o status da matrícula: aceitar ou rejeitar a pré-matrícula (fase 2), mudar a prioridade ou excluir um pedido, cancelar uma matrícula deferida, e confirmar as escolhas no fim da fase.
-- Lista de ofertas com busca por nome ou código e filtro "só com vagas". O pedido feito pela oferta entra na lista de matrículas como SOLICITADA (MDS-22).
+- Lista de ofertas com busca por nome ou código e filtro "só com vagas". Ela abre mesmo sem login; para pedir uma turma é preciso entrar. O pedido entra na lista de matrículas como SOLICITADA (MDS-22).
 
 Não há backend: os dados vêm de `src/assets/data/*.json` e as alterações ficam só na memória (somem com F5). Para ver o app em outra fase, troque `faseAtual` em `src/assets/data/faseMatricula.json`; as ações só aparecem nas fases do aluno (2, 4 e 6).

@@ -46,11 +46,6 @@ const NOVO_STATUS: Record<string, string> = {
   cancelar: 'CANCELADA',
 };
 
-interface ItemGrade {
-  codigo: string;
-  pedido: boolean;
-}
-
 @Component({
     selector: 'app-matricula-list',
     templateUrl: './matricula-list.page.html',
@@ -89,7 +84,6 @@ export class MatriculaListPage {
   fase = signal<FaseMatricula | null>(null);
   periodo = signal<PeriodoLetivo | null>(null);
   confirmacao = signal<string | null>(null);
-  verGrade = signal(false);
   erro = signal('');
   carregando = signal(true);
 
@@ -107,7 +101,6 @@ export class MatriculaListPage {
     const numero = this.fase()?.numero;
     return numero === 2 ? 'Confirmar matrícula' : numero === 4 ? 'Confirmar rematrícula' : '';
   });
-  grade = computed(() => this.montarGrade());
 
   // roda toda vez que a aba aparece (o Ionic guarda a pagina e o ngOnInit so rodava na primeira vez)
   async ionViewWillEnter() {
@@ -221,42 +214,5 @@ export class MatriculaListPage {
   private async avisar(mensagem: string) {
     const toast = await this.toastCtrl.create({ message: mensagem, duration: 3000, position: 'top' });
     await toast.present();
-  }
-
-  // grade horária: linhas = faixas de horário, colunas = dias; mostra matrículas, pré-matrículas e pedidos
-  private montarGrade() {
-    const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
-    const celulas: { dia: string; faixa: string; item: ItemGrade }[] = [];
-
-    for (const matricula of this.matriculas()) {
-      if (!['MATRICULADA', 'PRE_MATRICULA', 'SOLICITADA'].includes(matricula.status)) {
-        continue;
-      }
-
-      const turma = this.turmas().find(item => item.codigo === matricula.turma?.codigo);
-      for (const horario of turma?.horario ?? []) {
-        celulas.push({
-          dia: this.turmaService.diaCurto(horario.dia),
-          faixa: `${horario.horaInicio}–${horario.horaFim}`,
-          item: { codigo: matricula.turma?.disciplina?.codigo ?? '', pedido: matricula.status !== 'MATRICULADA' },
-        });
-      }
-    }
-
-    if (celulas.some(celula => celula.dia === 'Sáb')) {
-      dias.push('Sáb');
-    }
-
-    const faixas = [...new Set(celulas.map(celula => celula.faixa))].sort();
-
-    return {
-      dias,
-      linhas: faixas.map(faixa => ({
-        faixa,
-        celulas: dias.map(dia =>
-          celulas.filter(celula => celula.faixa === faixa && celula.dia === dia).map(celula => celula.item)
-        ),
-      })),
-    };
   }
 }

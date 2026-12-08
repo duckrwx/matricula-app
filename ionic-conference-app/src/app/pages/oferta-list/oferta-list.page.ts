@@ -70,6 +70,7 @@ export class OfertaListPage {
   turmas = signal<Turma[]>([]);
   matriculas = signal<Matricula[]>([]);
   fase = signal<FaseMatricula | null>(null);
+  logado = signal(false);
   busca = signal('');
   soComVagas = signal(true);
   erro = signal('');
@@ -89,29 +90,26 @@ export class OfertaListPage {
   });
 
   // roda toda vez que a aba aparece (o Ionic guarda a pagina e o ngOnInit so rodava na primeira vez)
+  // a oferta é aberta: sem login a lista aparece, só o pedido de matrícula pede login
   async ionViewWillEnter() {
     const [matricula, loggedIn] = await Promise.all([
       this.userService.getUsername(),
       this.userService.isLoggedIn(),
     ]);
-
-    if (!loggedIn || !matricula) {
-      this.carregando.set(false);
-      await this.router.navigateByUrl('/login');
-      return;
-    }
+    this.logado.set(loggedIn && !!matricula);
 
     this.erro.set('');
 
     try {
-      const [turmas, dados, fase] = await Promise.all([
+      const [turmas, fase] = await Promise.all([
         this.turmaService.getTurmas(),
-        this.matriculaService.getMatriculas(matricula),
         this.faseService.getFaseAtual(),
       ]);
       this.turmas.set(turmas);
-      this.matriculas.set([...dados.matricula]);
       this.fase.set(fase);
+
+      const dados = this.logado() ? await this.matriculaService.getMatriculas(matricula) : null;
+      this.matriculas.set(dados ? [...dados.matricula] : []);
     } catch {
       this.erro.set('Não foi possível carregar a lista de ofertas.');
     } finally {
@@ -134,6 +132,7 @@ export class OfertaListPage {
       componentProps: {
         turma,
         prioridades: this.matriculaService.prioridadesLivres(this.matriculas()),
+        logado: this.logado(),
         podeAgir: !!fase && this.faseService.alunoPodeAgir(fase) && !this.matriculaService.getConfirmacao(),
         naLista: this.matriculas().some(item => item.turma?.codigo === turma.codigo),
       },
@@ -142,6 +141,11 @@ export class OfertaListPage {
 
     const { data } = await modal.onWillDismiss();
     if (!data) {
+      return;
+    }
+
+    if (data.entrar) {
+      await this.router.navigateByUrl('/login');
       return;
     }
 

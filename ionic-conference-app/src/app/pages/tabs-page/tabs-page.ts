@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
   IonIcon,
@@ -8,7 +8,8 @@ import {
   IonTabs,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { list, school } from 'ionicons/icons';
+import { calendar, list, school } from 'ionicons/icons';
+import { UserService } from '../../providers/user.service';
 
 @Component({
     templateUrl: 'tabs-page.html',
@@ -22,7 +23,16 @@ import { list, school } from 'ionicons/icons';
     ]
 })
 export class TabsPage {
+  private userService = inject(UserService);
+
+  logado = signal(false);
+
   constructor() {
-    addIcons({ list, school });
+    addIcons({ list, school, calendar });
+  }
+
+  // login e logout sempre passam pelas telas fora das abas, então basta conferir quando as abas aparecem
+  async ionViewWillEnter() {
+    this.logado.set(await this.userService.isLoggedIn());
   }
 }
