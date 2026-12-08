@@ -96,6 +96,9 @@ export class MatriculaListPage {
     const fase = this.fase();
     return !!fase && this.faseService.alunoPodeAgir(fase) && !this.confirmacao();
   });
+  // com pré-matrícula pendente a confirmação fica travada (regra do projeto da aula)
+  preMatriculas = computed(() => this.matriculaService.preMatriculasPendentes(this.matriculas()));
+
   // a fase 6 processa cada pedido na hora, então só matrícula (2) e rematrícula (4) têm confirmação final
   textoConfirmar = computed(() => {
     const numero = this.fase()?.numero;
@@ -208,7 +211,11 @@ export class MatriculaListPage {
     }
 
     const matriculaAluno = await this.userService.getUsername();
-    this.confirmacao.set(await this.matriculaService.confirmarMatriculas(matriculaAluno));
+    try {
+      this.confirmacao.set(await this.matriculaService.confirmarMatriculas(matriculaAluno));
+    } catch (e) {
+      await this.avisar((e as Error).message);
+    }
   }
 
   private async avisar(mensagem: string) {

@@ -33,6 +33,19 @@
           "nome": "SISTEMAS MICROPROCESSADOS"
         }
       }
+    },
+    {
+      "prioridade": 0,
+      "status": "PRE_MATRICULA",
+      "data": "2026-10-13T08:00:00-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "ENE0067-2026.2-A",
+        "disciplina": {
+          "codigo": "ENE0067",
+          "nome": "SINAIS E SISTEMAS EM TEMPO CONTÍNUO"
+        }
+      }
     }
   ]
 }

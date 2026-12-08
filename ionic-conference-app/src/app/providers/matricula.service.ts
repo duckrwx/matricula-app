@@ -122,9 +122,21 @@ export class MatriculaService {
     return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(prioridade => !usadas.includes(prioridade));
   }
 
+  // pré-matrículas que o aluno ainda precisa aceitar ou rejeitar
+  preMatriculasPendentes(matriculas: Matricula[]): Matricula[] {
+    return matriculas.filter(item => item.status === 'PRE_MATRICULA');
+  }
+
   // confirmação final da fase: aqui entraria o envio ao backend; no protótipo só guarda a data em memória
+  // como no projeto da aula, não confirma com pré-matrícula pendente
   async confirmarMatriculas(matriculaAluno: string): Promise<string> {
-    await this.getMatriculas(matriculaAluno);
+    const matriculas = await this.getMatriculas(matriculaAluno);
+    const pendentes = this.preMatriculasPendentes(matriculas.matricula);
+    if (pendentes.length) {
+      return Promise.reject(new Error(
+        `Aceite ou rejeite as pré-matrículas antes de confirmar: ${pendentes.map(item => item.turma?.codigo).join(', ')}.`
+      ));
+    }
     this.confirmacao = new Date().toISOString();
 
     return this.confirmacao;
