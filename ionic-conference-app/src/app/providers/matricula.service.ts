@@ -4,12 +4,17 @@ import { Observable, firstValueFrom, of, tap } from 'rxjs';
 import { Matricula } from '../interfaces/matricula';
 import { Matriculas } from '../interfaces/matriculas';
 import { Turma } from '../interfaces/turma';
+import { TurmaService } from './turma.service';
+
+// status que ocupam a disciplina e o horário do aluno (CANCELADA e REJEITADA liberam)
+const STATUS_ATIVOS = ['SOLICITADA', 'PRE_MATRICULA', 'MATRICULADA'];
 
 @Injectable({
   providedIn: 'root',
 })
 export class MatriculaService {
   private http = inject(HttpClient);
+  private turmaService = inject(TurmaService);
   private data: Matriculas | null = null;
   private confirmacao: string | null = null;
 
@@ -58,6 +63,25 @@ export class MatriculaService {
       return Promise.reject(new Error(`A turma ${turma.codigo} já está na lista de matrículas.`));
     }
 
+    // regras vindas do projeto feito em aula: uma turma por disciplina e nada de choque de horário
+    const ativas = matriculas.matricula.filter(item => STATUS_ATIVOS.includes(item.status));
+    const mesmaDisciplina = ativas.find(item => item.turma?.disciplina?.codigo === turma.disciplina.codigo);
+    if (mesmaDisciplina) {
+      return Promise.reject(new Error(
+        `Você já tem ${turma.disciplina.codigo} na lista (turma ${mesmaDisciplina.turma?.codigo}, ${mesmaDisciplina.status}).`
+      ));
+    }
+
+    const turmas = await this.turmaService.getTurmas();
+    const horarioDe = (codigo?: string) => turmas.find(item => item.codigo === codigo)?.horario ?? [];
+    const choque = ativas.find(item => this.turmaService.temChoqueDeHorario(horarioDe(item.turma?.codigo), turma.horario));
+    if (choque) {
+      return Promise.reject(new Error(
+        `Choque de horário com ${choque.turma?.disciplina?.codigo} (turma ${choque.turma?.codigo}, ` +
+        `${this.turmaService.descreverHorario(horarioDe(choque.turma?.codigo))}).`
+      ));
+    }
+
     if (!this.prioridadesLivres(matriculas.matricula).includes(prioridade)) {
       return Promise.reject(new Error(`A prioridade ${prioridade} não está disponível.`));
     }
@@ -98,9 +122,21 @@ export class MatriculaService {
     return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(prioridade => !usadas.includes(prioridade));
   }
 
+  // pré-matrículas que o aluno ainda precisa aceitar ou rejeitar
+  preMatriculasPendentes(matriculas: Matricula[]): Matricula[] {
+    return matriculas.filter(item => item.status === 'PRE_MATRICULA');
+  }
+
   // confirmação final da fase: aqui entraria o envio ao backend; no protótipo só guarda a data em memória
+  // como no projeto da aula, não confirma com pré-matrícula pendente
   async confirmarMatriculas(matriculaAluno: string): Promise<string> {
-    await this.getMatriculas(matriculaAluno);
+    const matriculas = await this.getMatriculas(matriculaAluno);
+    const pendentes = this.preMatriculasPendentes(matriculas.matricula);
+    if (pendentes.length) {
+      return Promise.reject(new Error(
+        `Aceite ou rejeite as pré-matrículas antes de confirmar: ${pendentes.map(item => item.turma?.codigo).join(', ')}.`
+      ));
+    }
     this.confirmacao = new Date().toISOString();
 
     return this.confirmacao;

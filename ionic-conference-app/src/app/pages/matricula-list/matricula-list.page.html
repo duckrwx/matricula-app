@@ -74,7 +74,10 @@
   <div class="acoes ion-padding">
     <ion-button expand="block" fill="outline" (click)="adicionarTurma()">+ Adicionar turma</ion-button>
     @if (textoConfirmar()) {
-    <ion-button expand="block" (click)="confirmar()">{{ textoConfirmar() }}</ion-button>
+    @if (preMatriculas().length) {
+    <p class="aviso">Aceite ou rejeite a pré-matrícula antes de confirmar.</p>
+    }
+    <ion-button expand="block" [disabled]="preMatriculas().length > 0" (click)="confirmar()">{{ textoConfirmar() }}</ion-button>
     }
   </div>
   }

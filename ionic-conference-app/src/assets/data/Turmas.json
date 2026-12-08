@@ -1,6 +1,651 @@
 {
   "turmas": [
     {
+      "codigo": "ENE0013-2026.2-A",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 35,
+      "vagasDisponiveis": 5,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0013",
+        "nome": "ALGORITMOS E ESTRUTURA DE DADOS",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        }
+      ]
+    },
+    {
+      "codigo": "MAT0025-2026.2-C",
+      "vagasOfertadas": 60,
+      "vagasOcupadas": 58,
+      "vagasDisponiveis": 2,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "MAT0025",
+        "nome": "CALCULO 1",
+        "unidade": {
+          "codigo": "MAT",
+          "nome": "DEPARTAMENTO DE MATEMÁTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        },
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        }
+      ]
+    },
+    {
+      "codigo": "MAT0025-2026.2-J",
+      "vagasOfertadas": 60,
+      "vagasOcupadas": 47,
+      "vagasDisponiveis": 13,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "MAT0025",
+        "nome": "CALCULO 1",
+        "unidade": {
+          "codigo": "MAT",
+          "nome": "DEPARTAMENTO DE MATEMÁTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        }
+      ]
+    },
+    {
+      "codigo": "MAT0026-2026.2-F",
+      "vagasOfertadas": 60,
+      "vagasOcupadas": 52,
+      "vagasDisponiveis": 8,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "MAT0026",
+        "nome": "CALCULO 2",
+        "unidade": {
+          "codigo": "MAT",
+          "nome": "DEPARTAMENTO DE MATEMÁTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        },
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        }
+      ]
+    },
+    {
+      "codigo": "MAT0026-2026.2-K",
+      "vagasOfertadas": 60,
+      "vagasOcupadas": 39,
+      "vagasDisponiveis": 21,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "MAT0026",
+        "nome": "CALCULO 2",
+        "unidade": {
+          "codigo": "MAT",
+          "nome": "DEPARTAMENTO DE MATEMÁTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        }
+      ]
+    },
+    {
+      "codigo": "MAT0027-2026.2-A",
+      "vagasOfertadas": 50,
+      "vagasOcupadas": 30,
+      "vagasDisponiveis": 20,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "MAT0027",
+        "nome": "CALCULO 3",
+        "unidade": {
+          "codigo": "MAT",
+          "nome": "DEPARTAMENTO DE MATEMÁTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        }
+      ]
+    },
+    {
+      "codigo": "MAT0027-2026.2-B",
+      "vagasOfertadas": 50,
+      "vagasOcupadas": 45,
+      "vagasDisponiveis": 5,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "MAT0027",
+        "nome": "CALCULO 3",
+        "unidade": {
+          "codigo": "MAT",
+          "nome": "DEPARTAMENTO DE MATEMÁTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        },
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0334-2026.2-A",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 40,
+      "vagasDisponiveis": 0,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0334",
+        "nome": "COMPUTACAO PARA ENGENHARIA",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        }
+      ]
+    },
+    {
+      "codigo": "IFD0171-2026.2-G",
+      "vagasOfertadas": 60,
+      "vagasOcupadas": 51,
+      "vagasDisponiveis": 9,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "IFD0171",
+        "nome": "FISICA 1",
+        "unidade": {
+          "codigo": "IF",
+          "nome": "INSTITUTO DE FÍSICA",
+          "tipo": "instituto",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        }
+      ]
+    },
+    {
+      "codigo": "IFD0173-2026.2-A",
+      "vagasOfertadas": 20,
+      "vagasOcupadas": 20,
+      "vagasDisponiveis": 0,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "IFD0173",
+        "nome": "FISICA 1 EXPERIMENTAL",
+        "unidade": {
+          "codigo": "IF",
+          "nome": "INSTITUTO DE FÍSICA",
+          "tipo": "instituto",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        }
+      ]
+    },
+    {
+      "codigo": "IFD0173-2026.2-F",
+      "vagasOfertadas": 20,
+      "vagasOcupadas": 14,
+      "vagasDisponiveis": 6,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "IFD0173",
+        "nome": "FISICA 1 EXPERIMENTAL",
+        "unidade": {
+          "codigo": "IF",
+          "nome": "INSTITUTO DE FÍSICA",
+          "tipo": "instituto",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        }
+      ]
+    },
+    {
+      "codigo": "IFD0175-2026.2-E",
+      "vagasOfertadas": 60,
+      "vagasOcupadas": 41,
+      "vagasDisponiveis": 19,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "IFD0175",
+        "nome": "FISICA 2",
+        "unidade": {
+          "codigo": "IF",
+          "nome": "INSTITUTO DE FÍSICA",
+          "tipo": "instituto",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "08:00",
+          "horaFim": "09:50"
+        }
+      ]
+    },
+    {
+      "codigo": "IFD0177-2026.2-A",
+      "vagasOfertadas": 20,
+      "vagasOcupadas": 11,
+      "vagasDisponiveis": 9,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "IFD0177",
+        "nome": "FISICA 2 EXPERIMENTAL",
+        "unidade": {
+          "codigo": "IF",
+          "nome": "INSTITUTO DE FÍSICA",
+          "tipo": "instituto",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        }
+      ]
+    },
+    {
+      "codigo": "IFD0177-2026.2-F",
+      "vagasOfertadas": 20,
+      "vagasOcupadas": 17,
+      "vagasDisponiveis": 3,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "IFD0177",
+        "nome": "FISICA 2 EXPERIMENTAL",
+        "unidade": {
+          "codigo": "IF",
+          "nome": "INSTITUTO DE FÍSICA",
+          "tipo": "instituto",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "terça-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0274-2026.2-A",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 37,
+      "vagasDisponiveis": 3,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0274",
+        "nome": "FUNDAMENTOS DE REDES",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        }
+      ]
+    },
+    {
+      "codigo": "MAT0031-2026.2-D",
+      "vagasOfertadas": 50,
+      "vagasOcupadas": 38,
+      "vagasDisponiveis": 12,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "MAT0031",
+        "nome": "INTRODUCAO A ALGEBRA LINEAR",
+        "unidade": {
+          "codigo": "MAT",
+          "nome": "DEPARTAMENTO DE MATEMÁTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0026-2026.2-A",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 32,
+      "vagasDisponiveis": 8,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0026",
+        "nome": "INTRODUÇÃO A ENGENHARIA DE REDES DE COMUNICAÇÃO",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0040-2026.2-A",
+      "vagasOfertadas": 20,
+      "vagasOcupadas": 18,
+      "vagasDisponiveis": 2,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0040",
+        "nome": "LABORATÓRIO DE SISTEMAS DIGITAIS",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0040-2026.2-B",
+      "vagasOfertadas": 20,
+      "vagasOcupadas": 12,
+      "vagasDisponiveis": 8,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0040",
+        "nome": "LABORATÓRIO DE SISTEMAS DIGITAIS",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        },
+        {
+          "dia": "terça-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0058-2026.2-A",
+      "vagasOfertadas": 20,
+      "vagasOcupadas": 20,
+      "vagasDisponiveis": 0,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0058",
+        "nome": "LABORATÓRIO DE SISTEMAS MICROPROCESSADOS",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        }
+      ]
+    },
+    {
       "codigo": "ENE0276-2026.2-A",
       "vagasOfertadas": 40,
       "vagasOcupadas": 38,
@@ -11,7 +656,13 @@
       },
       "disciplina": {
         "codigo": "ENE0276",
-        "nome": "METODOLOGIA E DESENVOLVIMENTO DE SOFTWARE"
+        "nome": "METODOLOGIA E DESENVOLVIMENTO DE SOFTWARE",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
       },
       "professor": [
         {
@@ -33,6 +684,208 @@
       ]
     },
     {
+      "codigo": "EST0023-2026.2-B",
+      "vagasOfertadas": 60,
+      "vagasOcupadas": 44,
+      "vagasDisponiveis": 16,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "EST0023",
+        "nome": "PROBABILIDADE E ESTATISTICA",
+        "unidade": {
+          "codigo": "EST",
+          "nome": "DEPARTAMENTO DE ESTATÍSTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        },
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        }
+      ]
+    },
+    {
+      "codigo": "EST0023-2026.2-H",
+      "vagasOfertadas": 60,
+      "vagasOcupadas": 60,
+      "vagasDisponiveis": 0,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "EST0023",
+        "nome": "PROBABILIDADE E ESTATISTICA",
+        "unidade": {
+          "codigo": "EST",
+          "nome": "DEPARTAMENTO DE ESTATÍSTICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "sexta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0022-2026.2-A",
+      "vagasOfertadas": 30,
+      "vagasOcupadas": 21,
+      "vagasDisponiveis": 9,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0022",
+        "nome": "PROJETO TRANSVERSAL EM REDES DE COMUNICAÇÃO 1",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0067-2026.2-A",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 26,
+      "vagasDisponiveis": 14,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0067",
+        "nome": "SINAIS E SISTEMAS EM TEMPO CONTÍNUO",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        },
+        {
+          "dia": "quinta-feira",
+          "horaInicio": "14:00",
+          "horaFim": "15:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0039-2026.2-A",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 40,
+      "vagasDisponiveis": 0,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0039",
+        "nome": "SISTEMAS DIGITAIS",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "terça-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        },
+        {
+          "dia": "quarta-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        }
+      ]
+    },
+    {
+      "codigo": "ENE0039-2026.2-B",
+      "vagasOfertadas": 40,
+      "vagasOcupadas": 29,
+      "vagasDisponiveis": 11,
+      "periodoLetivo": {
+        "ano": 2026,
+        "periodo": 2
+      },
+      "disciplina": {
+        "codigo": "ENE0039",
+        "nome": "SISTEMAS DIGITAIS",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
+      },
+      "horario": [
+        {
+          "dia": "segunda-feira",
+          "horaInicio": "10:00",
+          "horaFim": "11:50"
+        },
+        {
+          "dia": "terça-feira",
+          "horaInicio": "16:00",
+          "horaFim": "17:50"
+        }
+      ]
+    },
+    {
       "codigo": "ENE0056-2026.2-A",
       "vagasOfertadas": 40,
       "vagasOcupadas": 35,
@@ -43,7 +896,13 @@
       },
       "disciplina": {
         "codigo": "ENE0056",
-        "nome": "SISTEMAS MICROPROCESSADOS"
+        "nome": "SISTEMAS MICROPROCESSADOS",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
       },
       "professor": [
         {
@@ -75,7 +934,13 @@
       },
       "disciplina": {
         "codigo": "ENE0056",
-        "nome": "SISTEMAS MICROPROCESSADOS"
+        "nome": "SISTEMAS MICROPROCESSADOS",
+        "unidade": {
+          "codigo": "ENE",
+          "nome": "DEPARTAMENTO DE ENGENHARIA ELÉTRICA",
+          "tipo": "departamento",
+          "campus": "Brasília"
+        }
       },
       "professor": [
         {

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom, map, of, tap } from 'rxjs';
 import { Horario, Turma, TurmaData } from '../interfaces/turma';
+import { Unidade } from '../interfaces/unidade';
 
 @Injectable({
   providedIn: 'root',
@@ -36,6 +37,26 @@ export class TurmaService {
     }
 
     return turma;
+  }
+
+  // unidades que têm turma ofertada, para o filtro da lista de ofertas
+  async listarUnidades(): Promise<Unidade[]> {
+    const turmas = await firstValueFrom(this.load());
+    const porCodigo = new Map<string, Unidade>();
+    for (const turma of turmas) {
+      const unidade = turma.disciplina.unidade;
+      if (unidade?.codigo && !porCodigo.has(unidade.codigo)) {
+        porCodigo.set(unidade.codigo, unidade);
+      }
+    }
+    return [...porCodigo.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  }
+
+  // choque = algum par de aulas no mesmo dia com intervalos sobrepostos ("HH:MM" compara como texto)
+  temChoqueDeHorario(a: Horario[] = [], b: Horario[] = []): boolean {
+    return a.some(x => b.some(y =>
+      this.diaCurto(x.dia) === this.diaCurto(y.dia) && x.horaInicio < y.horaFim && y.horaInicio < x.horaFim
+    ));
   }
 
   // "Ter/Qui 10:00–11:50"; faixas de horário diferentes saem separadas por " · "
