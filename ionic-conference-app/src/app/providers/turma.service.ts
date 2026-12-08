@@ -38,6 +38,13 @@ export class TurmaService {
     return turma;
   }
 
+  // choque = algum par de aulas no mesmo dia com intervalos sobrepostos ("HH:MM" compara como texto)
+  temChoqueDeHorario(a: Horario[] = [], b: Horario[] = []): boolean {
+    return a.some(x => b.some(y =>
+      this.diaCurto(x.dia) === this.diaCurto(y.dia) && x.horaInicio < y.horaFim && y.horaInicio < x.horaFim
+    ));
+  }
+
   // "Ter/Qui 10:00–11:50"; faixas de horário diferentes saem separadas por " · "
   descreverHorario(horario: Horario[] = []): string {
     const diasPorFaixa = new Map<string, string[]>();
