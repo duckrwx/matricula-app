@@ -30,6 +30,19 @@
       (ionInput)="busca.set($event.detail.value ?? '')"
     ></ion-searchbar>
     <ion-item lines="none">
+      <ion-select
+        label="Unidade"
+        interface="popover"
+        [value]="unidade()"
+        (ionChange)="unidade.set($event.detail.value ?? '')"
+      >
+        <ion-select-option value="">Todas</ion-select-option>
+        @for (item of unidades(); track item.codigo) {
+        <ion-select-option [value]="item.codigo">{{ item.nome }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item lines="none">
       <ion-checkbox
         justify="start"
         label-placement="end"
@@ -55,7 +68,9 @@
               <ion-label>
                 <h2>{{ turma.disciplina.nome }}</h2>
                 <p>{{ turma.codigo }} · {{ horario(turma) }}</p>
+                @if (professores(turma)) {
                 <p>{{ professores(turma) }}</p>
+                }
                 <p>{{ turma.vagasDisponiveis }} vagas disponíveis de {{ turma.vagasOfertadas }}</p>
               </ion-label>
             </ion-item>

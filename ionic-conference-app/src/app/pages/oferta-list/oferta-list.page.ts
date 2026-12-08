@@ -14,6 +14,8 @@ import {
   IonMenuButton,
   IonRow,
   IonSearchbar,
+  IonSelect,
+  IonSelectOption,
   IonSpinner,
   IonTitle,
   IonToolbar,
@@ -23,6 +25,7 @@ import {
 import { FaseMatricula } from '../../interfaces/faseMatricula';
 import { Matricula } from '../../interfaces/matricula';
 import { Turma } from '../../interfaces/turma';
+import { Unidade } from '../../interfaces/unidade';
 import { FaseMatriculaService } from '../../providers/faseMatricula.service';
 import { MatriculaService } from '../../providers/matricula.service';
 import { TurmaService } from '../../providers/turma.service';
@@ -54,6 +57,8 @@ function normalizar(texto: string): string {
         IonLabel,
         IonSpinner,
         IonSearchbar,
+        IonSelect,
+        IonSelectOption,
         IonCheckbox,
     ],
     providers: [ModalController, ToastController]
@@ -72,6 +77,8 @@ export class OfertaListPage {
   fase = signal<FaseMatricula | null>(null);
   logado = signal(false);
   busca = signal('');
+  unidades = signal<Unidade[]>([]);
+  unidade = signal('');
   soComVagas = signal(true);
   erro = signal('');
   carregando = signal(true);
@@ -81,6 +88,9 @@ export class OfertaListPage {
 
     return this.turmas().filter(turma => {
       if (this.soComVagas() && (turma.vagasDisponiveis ?? 0) <= 0) {
+        return false;
+      }
+      if (this.unidade() && turma.disciplina.unidade?.codigo !== this.unidade()) {
         return false;
       }
 
@@ -101,11 +111,13 @@ export class OfertaListPage {
     this.erro.set('');
 
     try {
-      const [turmas, fase] = await Promise.all([
+      const [turmas, fase, unidades] = await Promise.all([
         this.turmaService.getTurmas(),
         this.faseService.getFaseAtual(),
+        this.turmaService.listarUnidades(),
       ]);
       this.turmas.set(turmas);
+      this.unidades.set(unidades);
       this.fase.set(fase);
 
       const dados = this.logado() ? await this.matriculaService.getMatriculas(matricula) : null;
