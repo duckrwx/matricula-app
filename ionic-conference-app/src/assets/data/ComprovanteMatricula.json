@@ -32,6 +32,141 @@
           }
         ]
       }
+    },
+    {
+      "prioridade": 2,
+      "status": "MATRICULADA",
+      "data": "2026-10-20T09:16:00-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "ENE0067-2026.2-A",
+        "disciplina": {
+          "codigo": "ENE0067",
+          "nome": "SINAIS E SISTEMAS EM TEMPO CONTÍNUO"
+        },
+        "horario": [
+          {
+            "dia": "terça-feira",
+            "horaInicio": "14:00",
+            "horaFim": "15:50"
+          },
+          {
+            "dia": "quinta-feira",
+            "horaInicio": "14:00",
+            "horaFim": "15:50"
+          }
+        ]
+      }
+    },
+    {
+      "prioridade": 1,
+      "status": "MATRICULADA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "MAT0026-2026.2-F",
+        "disciplina": {
+          "codigo": "MAT0026",
+          "nome": "CALCULO 2"
+        },
+        "horario": [
+          {
+            "dia": "terça-feira",
+            "horaInicio": "08:00",
+            "horaFim": "09:50"
+          },
+          {
+            "dia": "quinta-feira",
+            "horaInicio": "08:00",
+            "horaFim": "09:50"
+          },
+          {
+            "dia": "sexta-feira",
+            "horaInicio": "08:00",
+            "horaFim": "09:50"
+          }
+        ]
+      }
+    },
+    {
+      "prioridade": 6,
+      "status": "MATRICULADA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "EST0023-2026.2-B",
+        "disciplina": {
+          "codigo": "EST0023",
+          "nome": "PROBABILIDADE E ESTATISTICA"
+        },
+        "horario": [
+          {
+            "dia": "segunda-feira",
+            "horaInicio": "10:00",
+            "horaFim": "11:50"
+          },
+          {
+            "dia": "quarta-feira",
+            "horaInicio": "10:00",
+            "horaFim": "11:50"
+          },
+          {
+            "dia": "sexta-feira",
+            "horaInicio": "10:00",
+            "horaFim": "11:50"
+          }
+        ]
+      }
+    },
+    {
+      "prioridade": 7,
+      "status": "MATRICULADA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "IFD0175-2026.2-E",
+        "disciplina": {
+          "codigo": "IFD0175",
+          "nome": "FISICA 2"
+        },
+        "horario": [
+          {
+            "dia": "segunda-feira",
+            "horaInicio": "08:00",
+            "horaFim": "09:50"
+          },
+          {
+            "dia": "quarta-feira",
+            "horaInicio": "08:00",
+            "horaFim": "09:50"
+          }
+        ]
+      }
+    },
+    {
+      "prioridade": 8,
+      "status": "MATRICULADA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "ENE0013-2026.2-A",
+        "disciplina": {
+          "codigo": "ENE0013",
+          "nome": "ALGORITMOS E ESTRUTURA DE DADOS"
+        },
+        "horario": [
+          {
+            "dia": "segunda-feira",
+            "horaInicio": "16:00",
+            "horaFim": "17:50"
+          },
+          {
+            "dia": "quarta-feira",
+            "horaInicio": "16:00",
+            "horaFim": "17:50"
+          }
+        ]
+      }
     }
   ]
 }

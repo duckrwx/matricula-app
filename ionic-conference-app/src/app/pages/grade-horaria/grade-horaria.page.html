@@ -41,7 +41,7 @@
           @for (itens of linha.celulas; track $index) {
           <td [class.conflito]="itens.length > 1">
             @for (item of itens; track $index) {
-            <span class="bloco" [class.pedido]="item.pedido">{{ item.codigo }}</span>
+            <span class="bloco" [class.pedido]="item.pedido">{{ letras(item.codigo) }}<wbr />{{ numeros(item.codigo) }}</span>
             }
           </td>
           }

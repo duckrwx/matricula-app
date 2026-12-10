@@ -44,6 +44,7 @@ export class MatriculaDetailPage implements OnInit {
   matricula = input<Matricula>();
   fase = input<FaseMatricula | null>(null);
   podeAgir = input(false);
+  escolha = input<string | undefined>();
   prioridades = input<number[]>([]);
 
   turma = signal<Turma | null>(null);
@@ -71,7 +72,8 @@ export class MatriculaDetailPage implements OnInit {
     return (this.turma()?.professor ?? []).map(professor => professor.nome).join(', ');
   }
 
-  // fecha o popup devolvendo a ação (aceitar, rejeitar, cancelar, excluir ou prioridade) para a lista alterar a cópia
+  // fecha o popup devolvendo a ação (aceitar, rejeitar, cancelar, excluir ou prioridade) para a lista alterar a cópia;
+  // aceitar e rejeitar ficam só como escolha até a confirmação da matrícula
   dismiss(acao?: string) {
     this.modalCtrl.dismiss(acao ? { acao, prioridade: this.prioridade() } : undefined);
   }
