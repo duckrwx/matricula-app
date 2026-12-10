@@ -35,8 +35,20 @@
   @switch (matricula()?.status) {
   @case ('PRE_MATRICULA') {
   @if (fase()?.numero === 2) {
-  <ion-button expand="block" (click)="dismiss('aceitar')">Aceitar</ion-button>
-  <ion-button expand="block" fill="outline" color="danger" (click)="dismiss('rejeitar')">Rejeitar</ion-button>
+  <p class="aviso">
+    @if (escolha() === 'aceitar') {
+    Você aceitou esta pré-matrícula.
+    } @else if (escolha() === 'rejeitar') {
+    Você rejeitou esta pré-matrícula.
+    } @else {
+    Aceite ou rejeite esta pré-matrícula.
+    }
+    A escolha só vale quando você confirmar a matrícula.
+  </p>
+  <ion-button expand="block" [disabled]="escolha() === 'aceitar'" (click)="dismiss('aceitar')">Aceitar</ion-button>
+  <ion-button expand="block" fill="outline" color="danger" [disabled]="escolha() === 'rejeitar'" (click)="dismiss('rejeitar')">
+    Rejeitar
+  </ion-button>
   }
   }
   @case ('SOLICITADA') {

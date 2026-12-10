@@ -27,23 +27,28 @@
     <p>{{ periodoTexto() }} · Fase {{ fase()?.numero }}: {{ fase()?.nome }}</p>
     @if (confirmacao()) {
     <p class="aviso">Escolhas confirmadas em {{ dataConfirmacao() }}.</p>
+    } @else if (aviso()) {
+    <p class="aviso">{{ aviso() }}</p>
     } @else if (!podeAgir()) {
     <p class="aviso">Nesta fase não há alterações disponíveis para o aluno.</p>
     }
   </div>
 
+  <!-- uma seção por composição da fase: matrículas, pré-matrícula, pedidos e resultado do processamento -->
+  @for (secao of secoes(); track secao.chave) {
+  <h3 class="secao ion-padding-horizontal">{{ secao.titulo }}</h3>
   <ion-grid fixed>
     <ion-row>
-      @for (matricula of matriculas(); track matricula.turma?.codigo) {
+      @for (matricula of secao.itens; track matricula.turma?.codigo) {
       <ion-col size="12" size-md="6">
         <ion-card class="matricula-card">
           <ion-card-header>
             <ion-item
-              button
+              [button]="secao.clicavel"
               detail="false"
               lines="none"
               class="matricula-item"
-              (click)="abrirMatricula(matricula)"
+              (click)="secao.clicavel && abrirMatricula(matricula)"
             >
               <ion-label>
                 <h2>{{ matricula.turma?.disciplina?.nome }}</h2>
@@ -52,6 +57,8 @@
                   {{ matricula.status }}
                   @if (matricula.status === 'SOLICITADA') {
                   · prioridade {{ matricula.prioridade }}
+                  } @else if (matricula.status === 'PRE_MATRICULA' && fase()?.numero === 2) {
+                  · {{ escolha(matricula) }}
                   }
                 </p>
                 @if (matricula.status === 'INDEFERIDA') {
@@ -62,22 +69,23 @@
           </ion-card-header>
         </ion-card>
       </ion-col>
-      } @empty {
-      <ion-col size="12">
-        <p class="ion-text-center">Nenhuma matrícula no período.</p>
-      </ion-col>
       }
     </ion-row>
   </ion-grid>
+  } @empty {
+  @if (!aviso()) {
+  <p class="ion-text-center">Nenhuma matrícula no período.</p>
+  }
+  }
 
   @if (podeAgir()) {
   <div class="acoes ion-padding">
     <ion-button expand="block" fill="outline" (click)="adicionarTurma()">+ Adicionar turma</ion-button>
     @if (textoConfirmar()) {
-    @if (preMatriculas().length) {
+    @if (pendentes().length) {
     <p class="aviso">Aceite ou rejeite a pré-matrícula antes de confirmar.</p>
     }
-    <ion-button expand="block" [disabled]="preMatriculas().length > 0" (click)="confirmar()">{{ textoConfirmar() }}</ion-button>
+    <ion-button expand="block" [disabled]="pendentes().length > 0" (click)="confirmar()">{{ textoConfirmar() }}</ion-button>
     }
   </div>
   }

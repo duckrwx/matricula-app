@@ -120,8 +120,8 @@ export class OfertaListPage {
       this.unidades.set(unidades);
       this.fase.set(fase);
 
-      const dados = this.logado() ? await this.matriculaService.getMatriculas(matricula) : null;
-      this.matriculas.set(dados ? [...dados.matricula] : []);
+      const composicoes = this.logado() ? await this.matriculaService.getComposicoes(matricula, fase) : null;
+      this.matriculas.set(composicoes ? [...composicoes.matriculas, ...composicoes.proposta, ...composicoes.pedidos] : []);
     } catch {
       this.erro.set('Não foi possível carregar a lista de ofertas.');
     } finally {
@@ -145,7 +145,7 @@ export class OfertaListPage {
         turma,
         prioridades: this.matriculaService.prioridadesLivres(this.matriculas()),
         logado: this.logado(),
-        podeAgir: !!fase && this.faseService.alunoPodeAgir(fase) && !this.matriculaService.getConfirmacao(),
+        podeAgir: !!fase && this.faseService.alunoPodeAgir(fase) && !this.matriculaService.getConfirmacao(fase),
         naLista: this.matriculas().some(item => item.turma?.codigo === turma.codigo),
       },
     });
@@ -164,7 +164,10 @@ export class OfertaListPage {
     const matriculaAluno = await this.userService.getUsername();
 
     try {
-      await this.matriculaService.incluirMatricula(matriculaAluno, turma, data.prioridade);
+      if (!fase) {
+        return;
+      }
+      await this.matriculaService.incluirMatricula(matriculaAluno, fase, turma, data.prioridade);
     } catch (e) {
       await this.avisar((e as Error).message);
       return;

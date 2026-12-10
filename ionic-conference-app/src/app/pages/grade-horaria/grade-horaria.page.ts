@@ -80,13 +80,14 @@ export class GradeHorariaPage {
     this.erro.set('');
 
     try {
-      const [dados, fase, turmas] = await Promise.all([
-        this.matriculaService.getMatriculas(matricula),
+      const [fase, turmas, proposta] = await Promise.all([
         this.faseService.getFaseAtual(),
         this.turmaService.getTurmas(),
+        this.matriculaService.getProposta(matricula),
       ]);
-      this.periodo.set(dados.periodoLetivo);
-      this.matriculas.set([...dados.matricula]);
+      const composicoes = await this.matriculaService.getComposicoes(matricula, fase);
+      this.periodo.set(proposta.periodoLetivo);
+      this.matriculas.set([...composicoes.matriculas, ...composicoes.proposta, ...composicoes.pedidos]);
       this.fase.set(fase);
       this.turmas.set(turmas);
     } catch {
@@ -94,6 +95,15 @@ export class GradeHorariaPage {
     } finally {
       this.carregando.set(false);
     }
+  }
+
+  // "ENE0276" → "ENE" e "0276": em tela estreita o bloco quebra entre as letras e os números em vez de sair da tela
+  letras(codigo: string): string {
+    return codigo.replace(/\d.*$/, '');
+  }
+
+  numeros(codigo: string): string {
+    return codigo.slice(this.letras(codigo).length);
   }
 
   // linhas = horários da UnB (manhã e tarde sempre; noite só até a última aula), colunas = dias;
@@ -104,6 +114,10 @@ export class GradeHorariaPage {
 
     for (const matricula of this.matriculas()) {
       if (!['MATRICULADA', 'PRE_MATRICULA', 'SOLICITADA'].includes(matricula.status)) {
+        continue;
+      }
+      // pré-matrícula que o aluno escolheu rejeitar já sai da grade
+      if (matricula.status === 'PRE_MATRICULA' && this.matriculaService.getEscolha(matricula.turma?.codigo ?? '') === 'rejeitar') {
         continue;
       }
 
