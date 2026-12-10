@@ -13,6 +13,7 @@ import { UserService } from '../../providers/user.service';
 
 @Component({
     templateUrl: 'tabs-page.html',
+    styleUrls: ['./tabs-page.scss'],
     imports: [
         IonTabs,
         IonTabBar,

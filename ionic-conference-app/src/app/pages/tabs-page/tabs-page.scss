@@ -5,3 +5,16 @@
 .tab-button {
   max-width: 200px;
 }
+
+/* em tela estreita (320 px) o nome da aba quebra em duas linhas em vez de sair da tela,
+ * e a barra cresce para caber a segunda linha */
+ion-tab-bar {
+  contain: layout style; /* o Ionic usa contain: strict, que trava a barra em 56 px */
+  height: auto;
+  min-height: 56px;
+}
+
+ion-tab-button ion-label {
+  white-space: normal;
+  line-height: 1.2;
+}
