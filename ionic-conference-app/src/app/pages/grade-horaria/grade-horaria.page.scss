@@ -66,3 +66,41 @@
 .legenda {
   font-size: 12px;
 }
+
+/* celular: a tabela de segunda a sábado cabe em 320 px (fonte e blocos menores, a faixa pode quebrar linha);
+ * o overflow-x do .grade fica de reserva para grade muito cheia */
+@media (max-width: 575px) {
+  .grade {
+    --ion-padding: 8px;
+  }
+
+  .grade th,
+  .grade td {
+    padding: 4px 1px;
+
+    font-size: 11px;
+  }
+
+  .grade .faixa {
+    white-space: normal;
+  }
+
+  .grade td .bloco {
+    margin: 1px 0;
+    padding: 1px 3px;
+  }
+}
+
+@media (max-width: 359px) {
+  .grade th {
+    padding: 3px 1px;
+  }
+
+  .grade td {
+    padding: 3px 0;
+  }
+
+  .grade td .bloco {
+    padding: 1px 2px;
+  }
+}

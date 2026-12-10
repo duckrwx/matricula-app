@@ -23,6 +23,13 @@ interface ItemGrade {
   pedido: boolean;
 }
 
+// horários de aula da UnB, como na tabela de horários do SIGAA (manhã M1–M5, tarde T1–T6, noite N1–N4)
+const HORARIOS_UNB = [
+  ['08:00', '08:55'], ['08:55', '09:50'], ['10:00', '10:55'], ['10:55', '11:50'], ['12:00', '12:55'],
+  ['12:55', '13:50'], ['14:00', '14:55'], ['14:55', '15:50'], ['16:00', '16:55'], ['16:55', '17:50'], ['18:00', '18:55'],
+  ['19:00', '19:50'], ['19:50', '20:40'], ['20:50', '21:40'], ['21:40', '22:30'],
+];
+
 @Component({
   selector: 'app-grade-horaria',
   templateUrl: './grade-horaria.page.html',
@@ -89,10 +96,11 @@ export class GradeHorariaPage {
     }
   }
 
-  // linhas = faixas de horário, colunas = dias; mostra matrículas, pré-matrículas e pedidos
+  // linhas = horários da UnB (manhã e tarde sempre; noite só até a última aula), colunas = dias;
+  // cada turma ocupa todos os horários que o bloco dela cobre e a grade mostra matrículas, pré-matrículas e pedidos
   private montarGrade() {
-    const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
-    const celulas: { dia: string; faixa: string; item: ItemGrade }[] = [];
+    const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const celulas: { dia: string; inicio: string; fim: string; item: ItemGrade }[] = [];
 
     for (const matricula of this.matriculas()) {
       if (!['MATRICULADA', 'PRE_MATRICULA', 'SOLICITADA'].includes(matricula.status)) {
@@ -103,24 +111,28 @@ export class GradeHorariaPage {
       for (const horario of turma?.horario ?? []) {
         celulas.push({
           dia: this.turmaService.diaCurto(horario.dia),
-          faixa: `${horario.horaInicio}–${horario.horaFim}`,
+          inicio: horario.horaInicio,
+          fim: horario.horaFim,
           item: { codigo: matricula.turma?.disciplina?.codigo ?? '', pedido: matricula.status !== 'MATRICULADA' },
         });
       }
     }
 
-    if (celulas.some(celula => celula.dia === 'Sáb')) {
-      dias.push('Sáb');
+    if (!celulas.length) {
+      return { dias, linhas: [] };
     }
 
-    const faixas = [...new Set(celulas.map(celula => celula.faixa))].sort();
+    const ultimoFim = celulas.reduce((maior, celula) => (celula.fim > maior ? celula.fim : maior), '');
+    const horarios = HORARIOS_UNB.filter(([inicio]) => inicio < '19:00' || inicio < ultimoFim);
 
     return {
       dias,
-      linhas: faixas.map(faixa => ({
-        faixa,
+      linhas: horarios.map(([inicio, fim]) => ({
+        faixa: `${inicio}–${fim}`,
         celulas: dias.map(dia =>
-          celulas.filter(celula => celula.faixa === faixa && celula.dia === dia).map(celula => celula.item)
+          celulas
+            .filter(celula => celula.dia === dia && celula.inicio < fim && inicio < celula.fim)
+            .map(celula => celula.item)
         ),
       })),
     };
