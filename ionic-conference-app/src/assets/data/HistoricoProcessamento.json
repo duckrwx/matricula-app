@@ -23,6 +23,32 @@
     },
     {
       "prioridade": 2,
+      "status": "MATRICULADA",
+      "data": "2026-10-20T09:16:00-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "ENE0067-2026.2-A",
+        "disciplina": {
+          "codigo": "ENE0067",
+          "nome": "SINAIS E SISTEMAS EM TEMPO CONTÍNUO"
+        }
+      }
+    },
+    {
+      "prioridade": 1,
+      "status": "MATRICULADA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "MAT0026-2026.2-F",
+        "disciplina": {
+          "codigo": "MAT0026",
+          "nome": "CALCULO 2"
+        }
+      }
+    },
+    {
+      "prioridade": 2,
       "status": "INDEFERIDA",
       "data": "2026-10-30T18:00:01-03:00",
       "motivoIndeferimento": "SEM_VAGAS",
@@ -31,6 +57,97 @@
         "disciplina": {
           "codigo": "ENE0056",
           "nome": "SISTEMAS MICROPROCESSADOS"
+        }
+      }
+    },
+    {
+      "prioridade": 3,
+      "status": "INDEFERIDA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": "NAO_ELEGIVEL",
+      "turma": {
+        "codigo": "ENE0039-2026.2-B",
+        "disciplina": {
+          "codigo": "ENE0039",
+          "nome": "SISTEMAS DIGITAIS"
+        }
+      }
+    },
+    {
+      "prioridade": 4,
+      "status": "INDEFERIDA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": "CONFLITO_HORARIO",
+      "turma": {
+        "codigo": "ENE0274-2026.2-A",
+        "disciplina": {
+          "codigo": "ENE0274",
+          "nome": "FUNDAMENTOS DE REDES"
+        }
+      }
+    },
+    {
+      "prioridade": 5,
+      "status": "INDEFERIDA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": "JA_MATRICULADO",
+      "turma": {
+        "codigo": "MAT0026-2026.2-K",
+        "disciplina": {
+          "codigo": "MAT0026",
+          "nome": "CALCULO 2"
+        }
+      }
+    },
+    {
+      "prioridade": 6,
+      "status": "MATRICULADA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "EST0023-2026.2-B",
+        "disciplina": {
+          "codigo": "EST0023",
+          "nome": "PROBABILIDADE E ESTATISTICA"
+        }
+      }
+    },
+    {
+      "prioridade": 7,
+      "status": "MATRICULADA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "IFD0175-2026.2-E",
+        "disciplina": {
+          "codigo": "IFD0175",
+          "nome": "FISICA 2"
+        }
+      }
+    },
+    {
+      "prioridade": 8,
+      "status": "MATRICULADA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": null,
+      "turma": {
+        "codigo": "ENE0013-2026.2-A",
+        "disciplina": {
+          "codigo": "ENE0013",
+          "nome": "ALGORITMOS E ESTRUTURA DE DADOS"
+        }
+      }
+    },
+    {
+      "prioridade": 9,
+      "status": "INDEFERIDA",
+      "data": "2026-10-30T18:00:01-03:00",
+      "motivoIndeferimento": "CREDITOS_EXCEDIDOS",
+      "turma": {
+        "codigo": "ENE0022-2026.2-A",
+        "disciplina": {
+          "codigo": "ENE0022",
+          "nome": "PROJETO TRANSVERSAL EM REDES DE COMUNICAÇÃO 1"
         }
       }
     }
